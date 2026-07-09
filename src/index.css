@@ -1,0 +1,125 @@
+/* ===========================
+   Netflix Clone — Global Styles
+   =========================== */
+
+/* Import Tailwind CSS v4 */
+@import "tailwindcss";
+
+/* ===========================
+   Custom Theme Configuration
+   
+   Tailwind v4 uses CSS-based configuration instead of
+   tailwind.config.js. We define our custom design tokens
+   (colors, fonts, etc.) right here using @theme.
+   =========================== */
+@theme {
+  /* Netflix Color Palette */
+  --color-netflix-red: #E50914;
+  --color-netflix-red-hover: #F40612;
+  --color-netflix-red-dark: #B20710;
+  --color-netflix-black: #141414;
+  --color-netflix-dark: #181818;
+  --color-netflix-gray: #2F2F2F;
+  --color-netflix-light-gray: #808080;
+  --color-netflix-text: #E5E5E5;
+  --color-netflix-white: #FFFFFF;
+
+  /* Font Family */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Custom Breakpoints (same as Tailwind defaults, listed for clarity) */
+  --breakpoint-xs: 480px;
+}
+
+/* ===========================
+   Base Styles
+   
+   These apply globally to all elements.
+   We set the dark Netflix theme as the default.
+   =========================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-netflix-black);
+  color: var(--color-netflix-text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===========================
+   Custom Scrollbar
+   Netflix-style minimal scrollbar
+   =========================== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-netflix-black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-netflix-gray);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-netflix-light-gray);
+}
+
+/* ===========================
+   Utility Classes
+   Custom classes for common patterns
+   =========================== */
+
+/* Gradient overlay for movie cards and hero sections */
+.gradient-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(20, 20, 20, 1) 0%,
+    rgba(20, 20, 20, 0.7) 30%,
+    rgba(20, 20, 20, 0.4) 60%,
+    transparent 100%
+  );
+}
+
+/* Gradient for hero section bottom fade */
+.hero-gradient {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(20, 20, 20, 0.6) 50%,
+    rgba(20, 20, 20, 1) 100%
+  );
+}
+
+/* Text shadow for readability over images */
+.text-shadow {
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* Hide scrollbar for horizontal movie rows */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Smooth image loading transition */
+img {
+  transition: opacity 0.3s ease;
+}
